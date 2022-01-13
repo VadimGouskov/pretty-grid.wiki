@@ -2,6 +2,9 @@
 
 # Translating
 
-# Conditionals
-
 # Chaining
+
+# Conditions
+
+# Operators
+
