@@ -39,18 +39,18 @@ grid.draw(point => /* draw something on this point */);
 > You could also use the optional `col` and `row` parameters to use the column and row indices of the point for your drawing logic.
 
 # Translating
-Use the `translate` method to translate a grid by a x and y coordinate. For example to translate a grid by 5 pixels to the right and 20 pixels down:
+Use the `translate` method to translate a grid by a x and y coordinate. For example to translate a grid by 10 pixels to the right and 20 pixels down:
 ```js
-grid.translate(5, 20);
+grid.translate(10, 20);
 ```
 to visualize this:
 ```js
 grid.draw(point => whiteDot(point.x, point.y));
-grid.translate(5, 20);
+grid.translate(10, 20);
 grid.draw(point => orangeCircle(point.x, point.y));
 ```
 
-To visualize this:
+![translate](assets/translate.png)
 
 
 # Chaining
