@@ -25,6 +25,7 @@ To draw the points on your grid using your [library of choice]() the `Grid` clas
 
 you could draw your grid in the following ways
 ```ts
+// define your draw function and pass it to the Grid.draw method
 const drawSomething = (point) => {
     /// use point.x and point.y to draw something cool on this point on the grid
 }  
@@ -32,7 +33,7 @@ const drawSomething = (point) => {
 grid.draw(drawSomething); 
 
 
-// or inline
+// or draw using an anonymous inline function
 grid.draw(point => /* draw something on this point */);
 ```
 
