@@ -98,6 +98,6 @@ Use Operators to combine any number of `ConditionFunctions` using logical operat
 grid.draw(point => orangeCircle(point.x, point.y), and(evenCols(), oddRows()));
 ```
 
-TODO add picture
+![operators](assets/operators.png)
 
 
