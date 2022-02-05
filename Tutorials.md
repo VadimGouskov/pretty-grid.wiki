@@ -1,10 +1,101 @@
+# Prerequites
+To try these toturials yourself, first setup your project folowing the steps in [getting started]()
+
+There are many great (canvas) drawing libraries to choose from to create graphics in the browser. To make these tutorials unopinionted, pseudo functions are used to illustrate the examples below fe. `whiteDot(x, y), orangeCircie(x, y)`, ... The `x` and `y` arguments represent the coordinates the function draws it's shape. 
+
 # Creating Grids
 
+To create a grid, initialize a new `Grid` object:
+```js
+// Grid(cols, rows, width, height)
+const grid = new Grid(5, 8, 500, 500)
+```
+The first two arguments represent the numbers of collumns and rows the grid needs to contain. The last two parameters represent the total width and height of the grid.
+
+on a 500 x 500 canvas, this will produce fowlowing grid:
+![evenRows](assets/creating-grid.png)
+<br/><br/>
+
+> The horizontal distance between each point is calculated by `width / cols` and the vertical distance by `height / rows`
+# Drawing
+To draw the points on your grid using your [library of choice]() the `Grid` class implements the `draw` method. `Grid.draw` accepts a funciton in the for of <br/> 
+```ts
+(point: GridPoint, col?: number, row?: number) => void
+```
+
+you could draw your grid in the folowing ways
+```ts
+const drawSomething = (point) => {
+    /// use point.x and point.y to draw something cool on this point on the grid
+}    
+
+grid.draw(drawSomething); 
+// or inline
+grid.draw(point => /* draw something on this point */);
+```
+
+> You could also use the optional `col` and `row` parameters to use the column and row indeces of the point for your drawing logic.
+
 # Translating
+Use the `translate` method to translate a grid by a x and y coordinate. For example to translate a grid by 5 pixels to the right and 20 pixels down:
+```js
+grid.translate(5, 20);
+```
+to visualize this:
+```js
+grid.draw(point => whiteDot(point.x, point.y));
+grid.translate(5, 20);
+grid.draw(point => orangeCircle(point.x, point.y));
+```
+
+To visualize this:
+
 
 # Chaining
 
+
+
 # Conditions
+Some `pretty-grid`'s Grid methods accept an optional `Condition` (link) to limit the the gridpoints that method affects. A `Condition` comes in the form `(point, col, row) => boolean`. This method returns true or false for wether the gridpoint needs to be affected by the method or not. for example, if you only want to draw all the even numbered rows of the grid, use the evenRows condition:
+
+```js
+grid.draw(point => whiteDot(point.x, point.y));
+grid.draw(point => orangeCircle(point.x, point.y), evenRows());
+```
+
+
+
+![evenRows](assets/conditions-evenRows-3.png)
+
+
+For a full list of conditions, refer to the [conditions API](TODO link).
+
+Although a Condition can be directly supplied to the methods supporting conditions, `pretty-grid` uses a `ConditionCreator` that returns a `Condition` function and accepts any number of parameters ([closure] (link)). 
+
+if you want to write your own conditions, you have two options:
+- write a [Condition]() function if you only use the point's x and y values or it's collumn or row index to determine the outcome of the condition 
+```js
+const myCondition = (point, col, row) => {
+    ... return a boolean based on your condition here based on point, col and/or row
+}
+```
+
+- Write a [ConditionCreator]() that returns a [Condition]() if you want to provide any number of other arguments to base the condtion on.
+```js
+const myConditionCreator = (arg1, arg2) => {
+    return (point, col, row) => {
+        ... return a boolean based on your condition here based on arg1, arg2,..
+    }
+}
+```
+
 
 # Operators
+Use Operators to combine any number of `ConditionFunctions` using logical operators. For example, To draw all points on even columns OR odd rows:
+```js
+grid.draw(point => orangeCircle(point.x, point.y), and(evenCols(), oddRows()));
+```
+
+TODO add picture
+
 
