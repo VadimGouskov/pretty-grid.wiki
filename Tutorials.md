@@ -55,7 +55,15 @@ grid.draw(point => orangeCircle(point.x, point.y));
 
 
 # Chaining
+To write a sequence of `Grid` methods more compact, you chain methods after another. For example to translate a grid two times and draw it right afterwards:
+```ts
+grid.translate(10, 20);
+    .translate(30, 0);
+    .draw(point => ...);
+```
 
+Currently following methods support chaining:
+- [translate]()
 
 
 # Conditions
@@ -101,7 +109,7 @@ grid.translate(10, 20, myConditionCreator(50, true));
 > Here the ConditionCreator needs to be executed, since we want to pass the resulting `Condition` to the Grid method
 
 # Operators
-Use Operators to combine any number of `ConditionFunctions` using logical operators. For example, To draw all points on even columns AND odd rows:
+Use Operators to combine any number of `Condition`s using logical operators. For example, To draw the points with and even column AND odd row index:
 ```js
 grid.draw(point => orangeCircle(point.x, point.y), and(evenCols(), oddRows()));
 ```
