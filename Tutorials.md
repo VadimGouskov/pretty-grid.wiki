@@ -1,40 +1,42 @@
-# Prerequites
-To try these toturials yourself, first setup your project folowing the steps in [getting started]()
+# Prerequisites
+To try these tutorials yourself, first setup your project following the steps in [getting started]()
 
-There are many great (canvas) drawing libraries to choose from to create graphics in the browser. To make these tutorials unopinionted, pseudo functions are used to illustrate the examples below fe. `whiteDot(x, y), orangeCircie(x, y)`, ... The `x` and `y` arguments represent the coordinates the function draws it's shape. 
+There are many great (canvas) drawing libraries to choose from to create graphics in the browser. To make these tutorials unopinionated, pseudo functions are used to illustrate the examples below fe. `whiteDot(x, y), orangeCircle(x, y)`, ... The `x` and `y` arguments represent the coordinates the function draws its shape. 
 
 # Creating Grids
 
-To create a grid, initialize a new `Grid` object:
+To create a grid, initialise a new `Grid` object:
 ```js
 // Grid(cols, rows, width, height)
 const grid = new Grid(5, 8, 500, 500)
 ```
-The first two arguments represent the numbers of collumns and rows the grid needs to contain. The last two parameters represent the total width and height of the grid.
+The first two arguments represent the numbers of columns and rows the grid needs to contain. The last two parameters represent the total width and height of the grid.
 
-on a 500 x 500 canvas, this will produce fowlowing grid:
+on a 500 x 500 canvas, this will produce following grid:
 ![evenRows](assets/creating-grid.png)
 <br/><br/>
 
 > The horizontal distance between each point is calculated by `width / cols` and the vertical distance by `height / rows`
 # Drawing
-To draw the points on your grid using your [library of choice]() the `Grid` class implements the `draw` method. `Grid.draw` accepts a funciton in the for of <br/> 
+To draw the points on your grid using your [library of choice]() the `Grid` class implements the `draw` method. `Grid.draw` accepts a funciton in the form of <br/> 
 ```ts
 (point: GridPoint, col?: number, row?: number) => void
 ```
 
-you could draw your grid in the folowing ways
+you could draw your grid in the following ways
 ```ts
 const drawSomething = (point) => {
     /// use point.x and point.y to draw something cool on this point on the grid
-}    
-
+}  
+  
 grid.draw(drawSomething); 
+
+
 // or inline
 grid.draw(point => /* draw something on this point */);
 ```
 
-> You could also use the optional `col` and `row` parameters to use the column and row indeces of the point for your drawing logic.
+> You could also use the optional `col` and `row` parameters to use the column and row indices of the point for your drawing logic.
 
 # Translating
 Use the `translate` method to translate a grid by a x and y coordinate. For example to translate a grid by 5 pixels to the right and 20 pixels down:
