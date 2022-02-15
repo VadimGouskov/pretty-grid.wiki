@@ -109,7 +109,7 @@ grid.translate(10, 20, myConditionCreator(50, true));
 > Here the ConditionCreator needs to be executed, since we want to pass the resulting `Condition` to the Grid method
 
 # Operators
-Use Operators to combine any number of `Condition`s using logical operators. For example, To draw the points with and even column AND odd row index:
+Use Operators to combine any number of `Condition`s using logical operators. For example, To draw the points with and even column AND odd row indices:
 ```js
 grid.draw(point => orangeCircle(point.x, point.y), and(evenCols(), oddRows()));
 ```
