@@ -18,7 +18,7 @@ on a 500 x 500 canvas, this will produce following grid:
 
 > The horizontal distance between each point is calculated by `width / (cols - 1)` and the vertical distance by `height / (rows -1)`
 # Drawing
-To draw the points on your grid using your [library of choice]() the `Grid` class implements the `draw` method. `Grid.draw` accepts a function in the form of <br/> 
+To draw the points on your grid using your library of choice the `Grid` class implements the `draw` method. `Grid.draw` accepts a function in the form of <br/> 
 ```ts
 (point: GridPoint, col?: number, row?: number) => void
 ```
