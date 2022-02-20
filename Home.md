@@ -42,4 +42,7 @@ grid.draw(point => ...));
 ```
 
 A node based example project can be found [here](https://github.com/VadimGouskov/pretty-grid/tree/main/examples/node-typescript-p5)
+<br/>
+<br/>
 
+Now that you got everything ready, visit the [API reference](https://github.com/VadimGouskov/pretty-grid/wiki/API) or [Tutorials](https://github.com/VadimGouskov/pretty-grid/wiki/Tutorials) pages to start making Grids!

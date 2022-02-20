@@ -1,7 +1,7 @@
 # Prerequisites
-To try these tutorials yourself, first setup your project following the steps in [getting started]()
+To try these tutorials yourself, first setup your project following the steps in [getting started](https://github.com/VadimGouskov/pretty-grid/wiki#getting-started)
 
-There are many great (canvas) drawing libraries to choose from to create graphics in the browser. To make these tutorials unopinionated, pseudo functions are used to illustrate the examples below fe. `whiteDot(x, y), orangeCircle(x, y)`, ... The `x` and `y` arguments represent the coordinates the function draws its shape. 
+There are many great (canvas) drawing libraries to choose from to create graphics in the browser. To make these tutorials unopinionated, pseudo functions are used to illustrate the examples below fe. `whiteDot(x, y), orangeCircle(x, y)`, ... The `x` and `y` arguments represent the coordinates of each point on the grid. 
 
 # Creating Grids
 
@@ -18,7 +18,7 @@ on a 500 x 500 canvas, this will produce following grid:
 
 > The horizontal distance between each point is calculated by `width / (cols - 1)` and the vertical distance by `height / (rows -1)`
 # Drawing
-To draw the points on your grid using your [library of choice]() the `Grid` class implements the `draw` method. `Grid.draw` accepts a function in the form of <br/> 
+To draw the points on your grid using your library of choice the `Grid` class implements the [draw](https://github.com/VadimGouskov/pretty-grid/wiki/API#drawfunc-condition--void) method. `Grid.draw` accepts a function in the form of <br/> 
 ```ts
 (point: GridPoint, col?: number, row?: number) => void
 ```
@@ -55,11 +55,19 @@ grid.draw(point => orangeCircle(point.x, point.y));
 
 
 # Chaining
+To write a sequence of `Grid` methods more compact, you chain methods after another. For example to translate a grid two times and draw it right afterwards:
+```ts
+grid.translate(10, 20);
+    .translate(30, 0);
+    .draw(point => ...);
+```
 
+Currently following methods support chaining:
+- [translate]()
 
 
 # Conditions
-Some of `pretty-grid`'s `Grid` methods accept an optional `Condition` (link) to limit the `GridPoints` that that method affects. A `Condition` comes in the form of `(point, col, row) => boolean`. This method returns `true` or `false` for wether the `GridPoint` needs to be affected by the method or not. for example, if you only want to draw all the even numbered rows of the grid, use the evenRows condition:
+Some of `pretty-grid`'s `Grid` methods accept an optional [Condition](https://github.com/VadimGouskov/pretty-grid/blob/02c94cb0187fa8ef08ac96849c9edb3ecb4f0b38/src/conditions.ts#L3) to limit the `GridPoints` that that method affects. A `Condition` comes in the form of `(point, col, row) => boolean`. This method returns `true` or `false` for wether the `GridPoint` needs to be affected by the method or not. for example, if you only want to draw all the even numbered rows of the grid, use the evenRows condition:
 
 ```js
 grid.draw(point => whiteDot(point.x, point.y));
@@ -71,12 +79,12 @@ grid.draw(point => orangeCircle(point.x, point.y), evenRows());
 ![evenRows](assets/conditions-evenRows-3.png)
 
 
-For a full list of conditions, refer to the [conditions API](TODO link).
+Check the full list of condition functions available in `pretty-grid` [here](https://github.com/VadimGouskov/pretty-grid/blob/main/src/conditions.ts).
 
 Although a Condition can be directly supplied to the methods supporting conditions, `pretty-grid` uses a `ConditionCreator` that returns a `Condition` function and accepts any number of parameters ([closure] (link)). 
 
 if you want to write your own conditions, you have two options:
-- write a [Condition]() function if you only use the point's `x` and `y` values or it's column or row indices to determine the outcome of the condition 
+- write a `Condition` function if you only use the point's `x` and `y` values or it's column or row indices to determine the outcome of the condition 
 ```js
 const myCondition = (point, col, row) => {
     ... return a boolean based on your condition here based on point, col and/or row
@@ -86,7 +94,7 @@ grid.translate(10, 20, myCondition);
 ```
 > note the absence of braces: You should pass the `Condition`, not the result of it. The condition gets evaluated inside the `Grid` method
 
-- Write a [ConditionCreator]() that returns a [Condition]() if you want to provide any number of other arguments to base the condition on.
+- Write a [ConditionCreator](https://github.com/VadimGouskov/pretty-grid/blob/02c94cb0187fa8ef08ac96849c9edb3ecb4f0b38/src/conditions.ts#L5) that returns a [Condition](https://github.com/VadimGouskov/pretty-grid/blob/02c94cb0187fa8ef08ac96849c9edb3ecb4f0b38/src/conditions.ts#L3) if you want to provide any number of other arguments to base the condition on.
 ```js
 const myConditionCreator = (arg1, arg2) => {
     return (point, col, row) => {
@@ -101,7 +109,7 @@ grid.translate(10, 20, myConditionCreator(50, true));
 > Here the ConditionCreator needs to be executed, since we want to pass the resulting `Condition` to the Grid method
 
 # Operators
-Use Operators to combine any number of `ConditionFunctions` using logical operators. For example, To draw all points on even columns OR odd rows:
+Use Operators to combine any number of `Condition`s using logical operators. For example, To draw the points with and even column AND odd row indices:
 ```js
 grid.draw(point => orangeCircle(point.x, point.y), and(evenCols(), oddRows()));
 ```
