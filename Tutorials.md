@@ -106,7 +106,7 @@ const myConditionCreator = (arg1, arg2) => {
 grid.translate(10, 20, myConditionCreator(50, true));
 
 ```
-> Here the ConditionCreator needs to be executed, since we want to pass the resulting `Condition` to the Grid method
+> Here the ConditionCreator needs to be executed provided with each optional parameters (here `50` and `true`). The `Condition` returned by the `ConditionCreator` is then passed to the Grid method
 
 # Operators
 Use Operators to combine any number of `Condition`s using logical operators. For example, To draw the points with and even column AND odd row indices:
