@@ -81,7 +81,7 @@ grid.draw(point => orangeCircle(point.x, point.y), evenRows());
 
 Check the full list of condition functions available in `pretty-grid` [here](https://github.com/VadimGouskov/pretty-grid/blob/main/src/conditions.ts).
 
-Although a Condition can be directly supplied to the methods supporting conditions, `pretty-grid` uses a `ConditionCreator` that returns a `Condition` function and accepts any number of parameters ([closure] (link)). 
+Although a Condition can be directly supplied to the methods supporting conditions, `pretty-grid` uses a `ConditionCreator` that returns a `Condition` function and accepts any number of parameters ([closure](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures). 
 
 if you want to write your own conditions, you have two options:
 - write a `Condition` function if you only use the point's `x` and `y` values or it's column or row indices to determine the outcome of the condition 
