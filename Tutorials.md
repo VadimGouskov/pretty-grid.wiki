@@ -1,7 +1,7 @@
 # Prerequisites
 To try these tutorials yourself, first setup your project following the steps in [getting started](https://github.com/VadimGouskov/pretty-grid/wiki#getting-started)
 
-There are many great (canvas) drawing libraries to choose from to create graphics in the browser. To make these tutorials unopinionated, pseudo functions are used to illustrate the examples below fe. `whiteDot(x, y), orangeCircle(x, y)`, ... The `x` and `y` arguments represent the coordinates of each point on the grid. 
+> There are many great (canvas) drawing libraries to choose from to create graphics in the browser. To make these tutorials unopinionated, pseudo functions are used to illustrate the examples below fe. `whiteDot(x, y), orangeCircle(x, y)`, ... The `x` and `y` arguments represent the coordinates of each point on the grid. 
 
 # Creating Grids
 
@@ -81,7 +81,7 @@ grid.draw(point => orangeCircle(point.x, point.y), evenRows());
 
 Check the full list of condition functions available in `pretty-grid` [here](https://github.com/VadimGouskov/pretty-grid/blob/main/src/conditions.ts).
 
-Although a Condition can be directly supplied to the methods supporting conditions, `pretty-grid` uses a `ConditionCreator` that returns a `Condition` function and accepts any number of parameters ([closure] (link)). 
+Although a Condition can be directly supplied to the methods supporting conditions, `pretty-grid` uses a `ConditionCreator` that returns a `Condition` function and accepts any number of parameters [closure](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures). 
 
 if you want to write your own conditions, you have two options:
 - write a `Condition` function if you only use the point's `x` and `y` values or it's column or row indices to determine the outcome of the condition 
@@ -106,7 +106,7 @@ const myConditionCreator = (arg1, arg2) => {
 grid.translate(10, 20, myConditionCreator(50, true));
 
 ```
-> Here the ConditionCreator needs to be executed, since we want to pass the resulting `Condition` to the Grid method
+> Here the ConditionCreator needs to be executed provided with each optional parameters (here `50` and `true`). The `Condition` returned by the `ConditionCreator` is then passed to the Grid method
 
 # Operators
 Use Operators to combine any number of `Condition`s using logical operators. For example, To draw the points with and even column AND odd row indices:
