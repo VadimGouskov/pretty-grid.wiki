@@ -13,6 +13,7 @@ const grid = new Grid(5, 8, 500, 500)
 The first two arguments represent the numbers of columns and rows the grid needs to contain. The last two parameters represent the total width and height of the grid.
 
 on a 500 x 500 canvas, this will produce following grid:
+
 ![evenRows](assets/creating-grid.png)
 <br/><br/>
 
