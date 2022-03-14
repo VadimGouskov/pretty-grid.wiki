@@ -89,6 +89,7 @@ grid.translate(10, 20);
 
 Currently following methods support chaining:
 
+- [draw]()
 - [translate]()
 
 # Conditions
