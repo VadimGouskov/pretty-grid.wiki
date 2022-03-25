@@ -89,6 +89,7 @@ grid.translate(10, 20);
 
 Currently following methods support chaining:
 
+- [draw]()
 - [translate]()
 
 # Conditions
@@ -104,7 +105,7 @@ grid.draw((point) => orangeCircle(point.x, point.y), evenRows());
 
 Check the full list of condition functions available in `pretty-grid` [here](https://github.com/VadimGouskov/pretty-grid/blob/main/src/conditions.ts).
 
-Although a Condition can be directly supplied to the methods supporting conditions, `pretty-grid` uses a `ConditionCreator` that returns a `Condition` function and accepts any number of parameters [closure](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures).
+Although a Condition can be directly supplied to the methods supporting conditions, `pretty-grid` uses a `ConditionCreator` that returns a `Condition` function and accepts any number of parameters ([closure](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures)).
 
 if you want to write your own conditions, you have two options:
 
@@ -138,7 +139,7 @@ grid.translate(10, 20, myConditionCreator(50, true));
 
 # Operators
 
-Use Operators to combine any number of `Condition`s using logical operators. For example, To draw the points with and even column AND odd row indices:
+Use Operators to combine any number of `Condition`s using logical operators. For example, To draw the points with an even column AND odd row indices:
 
 ```js
 grid.draw(
